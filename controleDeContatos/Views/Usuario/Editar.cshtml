@@ -1,0 +1,79 @@
+﻿@using controleDeContatos.Enums
+@model UsuarioModel
+
+@{
+    ViewData["Title"] = "Editar Usuarios";
+}
+<div class="text-center">
+
+    <h1 class="display-4">Editar Usuarios</h1>
+
+</div>
+
+@if (TempData["MensagemSuceso"] != null)
+{
+    <div class="alert alert-success" role="alert">
+
+        <button type="button" class="btn btn-danger btn-sm close-alert" aria-label="Close">X</button>
+        @TempData["MensagemSuceso"]
+    </div>
+
+
+}
+
+@if (TempData["MensagemErro"] != null)
+{
+
+
+    <div class="alert alert-danger" role="alert">
+        <button type="button" class="btn btn-danger btn-sm close-alert" aria-label="Close">X</button>
+        @TempData["MensagemErro"]
+    </div>
+
+
+}
+<form asp-controller="Usuario" asp-action="Alterar" method="post">
+
+    <input type="hidden" asp-for="Id">
+    <div class="form-group" >
+        <label for="nome" class="form-label">Nome</label>
+        <input type="text" asp-for="Nome" class="form-control" placeholder="Digite o nome do usuario">
+        @Html.ValidationMessageFor(x => x.Nome)
+    </div>
+
+    <div class="form-group">
+        <label for="email" class="form-label">Email</label>
+        <input type="text" asp-for="Email" class="form-control" placeholder="Digite e-mail do usuario">
+        @Html.ValidationMessageFor(x => x.Email)
+    </div>
+
+    <div class="form-group">
+        <label for="login" class="form-label">Login</label>
+        <input type="text" asp-for="Login" class="form-control" placeholder="Digite login do usuario">
+        @Html.ValidationMessageFor(x => x.Login)
+    </div>
+    <div class="form-group">
+        <label for="perfil" class="form-label">Perfil</label>
+
+        <select asp-for="Perfil" class="form-control">
+            <option value="0">Seleccione</option>
+            <option value="@PerfilEnum.Admin">Administrador</option>
+            <option value="@PerfilEnum.Padrão">Padrão</option>
+
+
+        </select>
+    </div>
+
+
+
+
+    <br />
+    <div class="d-grid gap-2">
+
+        <button type="submit" class="btn btn-primary">Alterar</button>
+        <a class="btn btn-secondary" asp-controller="Usuario" asp-action="Index" role="button">Voltar</a>
+
+    </div>
+
+
+</form>
